@@ -7,11 +7,11 @@ from src.calculations import calculate_department_performance
 
 st.set_page_config(
     page_title="Budget Performance Dashboard",
-    page_icon="📊",
+    page_icon="",
     layout="wide"
 )
 
-st.title("📊 Budget Performance Dashboard")
+st.title("Budget Performance Dashboard")
 
 st.write(
     "Analyse departmental budget execution and "
