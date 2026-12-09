@@ -1,0 +1,22 @@
+kitui-budget-forecast/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+│
+├── models/
+│   └── budget_execution_model.pkl
+│
+├── src/
+│   ├── __init__.py
+│   ├── predict.py
+│   ├── validate.py
+│   ├── calculations.py
+│   └── reports.py
+│
+└── pages/
+    ├── 1_Budget_Data.py
+    ├── 2_Predict_Execution.py
+    ├── 3_Performance_Dashboard.py
+    └── 4_Reports.py
