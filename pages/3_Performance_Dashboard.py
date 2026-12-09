@@ -6,7 +6,7 @@ import plotly.express as px
 from src.calculations import calculate_department_performance
 
 st.set_page_config(
-    page_title="Performance Dashboard",
+    page_title="Budget Performance Dashboard",
     page_icon="📊",
     layout="wide"
 )
@@ -14,20 +14,21 @@ st.set_page_config(
 st.title("📊 Budget Performance Dashboard")
 
 st.write(
-    "Analyse departmental budget execution and forecast performance."
+    "Analyse departmental budget execution and "
+    "forecast performance for Kitui County."
 )
 
 st.markdown("---")
 
 uploaded_file = st.file_uploader(
-    "Upload Budget Performance Dataset",
+    "Upload Budget Forecast Results",
     type=["csv", "xlsx"]
 )
 
 if uploaded_file is not None:
 
     try:
-        # Load uploaded dataset
+        # Load prediction results
         if uploaded_file.name.lower().endswith(".csv"):
             df = pd.read_csv(uploaded_file)
         else:
@@ -47,19 +48,21 @@ if uploaded_file is not None:
         ]
 
         if missing:
-            st.error(f"Missing columns: {missing}")
+            st.error(
+                f"Missing required columns: {missing}"
+            )
 
             st.info(
-                "Upload the prediction results generated "
-                "from the Predict Execution page. "
-                "The file must contain predicted_execution_rate_pct."
+                "Upload the prediction results downloaded "
+                "from the Predict Execution page after "
+                "running the machine learning model."
             )
 
         elif df.empty:
             st.error("The uploaded dataset is empty.")
 
         else:
-            # Validate numerical data
+            # Validate numeric values
             numeric_columns = [
                 "quarterly_budget",
                 "previous_quarter_expenditure",
@@ -74,13 +77,17 @@ if uploaded_file is not None:
 
             if df[numeric_columns].isnull().any().any():
                 st.error(
-                    "Some numerical columns contain missing "
-                    "or invalid values. Please correct the dataset."
+                    "Invalid or missing numerical values "
+                    "were found in the uploaded dataset."
                 )
                 st.stop()
 
+            if df["department"].isnull().any():
+                st.error("Department names cannot be empty.")
+                st.stop()
+
             if (df["quarterly_budget"] < 0).any():
-                st.error("Quarterly budget cannot be negative.")
+                st.error("Budget cannot be negative.")
                 st.stop()
 
             if (df["previous_quarter_expenditure"] < 0).any():
@@ -95,14 +102,12 @@ if uploaded_file is not None:
                 )
                 st.stop()
 
-            if df["department"].isnull().any():
-                st.error("Department names cannot be empty.")
-                st.stop()
-
-            # Calculate departmental summary
+            # Departmental summary
             summary = calculate_department_performance(df)
 
-            # Key performance indicators
+            st.success("Dashboard data loaded successfully.")
+
+            # KPI metrics
             col1, col2, col3, col4 = st.columns(4)
 
             col1.metric(
@@ -111,7 +116,7 @@ if uploaded_file is not None:
             )
 
             col2.metric(
-                "Total Budget",
+                "Total Quarterly Budget",
                 f"{df['quarterly_budget'].sum():,.2f}"
             )
 
@@ -127,7 +132,7 @@ if uploaded_file is not None:
 
             st.markdown("---")
 
-            # Departmental performance table
+            # Departmental performance
             st.subheader("Departmental Performance")
 
             st.dataframe(
@@ -136,7 +141,7 @@ if uploaded_file is not None:
                 hide_index=True
             )
 
-            # Predicted execution chart
+            # Execution forecast chart
             st.subheader("Predicted Execution by Department")
 
             fig = px.bar(
@@ -186,15 +191,18 @@ if uploaded_file is not None:
             )
 
             # Download summary
-            st.subheader("Download Performance Summary")
+            st.subheader("Download Dashboard Summary")
 
-            csv_data = summary.to_csv(index=False).encode("utf-8")
+            csv_data = summary.to_csv(
+                index=False
+            ).encode("utf-8")
 
             st.download_button(
-                label="Download Departmental Summary (CSV)",
+                label="Download Departmental Summary",
                 data=csv_data,
-                file_name="kitui_budget_performance_summary.csv",
-                mime="text/csv"
+                file_name="kitui_budget_dashboard_summary.csv",
+                mime="text/csv",
+                width="stretch"
             )
 
     except Exception as e:
@@ -202,7 +210,6 @@ if uploaded_file is not None:
 
 else:
     st.info(
-        "Upload a prediction results dataset containing "
-        "department, quarterly budget, previous quarter "
-        "expenditure and predicted execution rate."
+        "Upload prediction results generated from the "
+        "Predict Execution page to view the dashboard."
     )
