@@ -9,11 +9,11 @@ from src.reports import (
 
 st.set_page_config(
     page_title="Budget Reports",
-    page_icon="📄",
+    page_icon="",
     layout="wide"
 )
 
-st.title("📄 Quarterly Budget Reports")
+st.title("Quarterly Budget Reports")
 
 st.write(
     "Generate and download departmental budget execution "
@@ -143,7 +143,7 @@ if uploaded_file is not None:
                 excel_file = generate_excel_report(df)
 
                 st.download_button(
-                    label="📊 Download Excel Report",
+                    label="Download Excel Report",
                     data=excel_file,
                     file_name="kitui_quarterly_budget_report.xlsx",
                     mime=(
