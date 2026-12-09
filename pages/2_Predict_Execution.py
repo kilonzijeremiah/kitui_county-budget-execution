@@ -7,11 +7,11 @@ from src.reports import generate_excel_report, generate_pdf_report
 
 st.set_page_config(
     page_title="Budget Execution Prediction",
-    page_icon="🔮",
+    page_icon="",
     layout="wide"
 )
 
-st.title("🔮 Quarterly Budget Execution Prediction")
+st.title("Quarterly Budget Execution Prediction")
 
 st.write(
     "Upload departmental financial data to predict "
