@@ -7,11 +7,11 @@ from config import REQUIRED_COLUMNS
 
 st.set_page_config(
     page_title="Budget Data",
-    page_icon="📁",
+    page_icon="",
     layout="wide"
 )
 
-st.title("📁 Quarterly Budget Data")
+st.title("Quarterly Budget Data")
 st.write(
     "Upload departmental quarterly budget data for analysis "
     "and execution forecasting."
